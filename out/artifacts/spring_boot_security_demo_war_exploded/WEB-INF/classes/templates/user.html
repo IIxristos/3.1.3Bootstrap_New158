@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>User Panel</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet"/>
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <span class="navbar-text text-white">
+        <strong>Email:</strong> <span sec:authentication="principal.email"></span>
+    </span>
+    <span class="navbar-text text-white ml-4">
+        <strong>Roles:</strong> <span sec:authentication="principal.authorities"></span>
+    </span>
+    <form th:action="@{/logout}" method="post" class="ml-auto mb-0">
+        <button class="btn btn-outline-light btn-sm">Logout</button>
+    </form>
+</nav>
+
+<div class="container-fluid mt-3">
+    <div class="row">
+        <!-- Sidebar filter -->
+        <aside class="col-auto" style="width: 7cm; padding: 1rem; border: 1px solid #dee2e6;">
+            <h5>Filter</h5>
+            <div class="list-group">
+                <a th:href="@{/user}" class="list-group-item list-group-item-action active">
+                    User
+                </a>
+            </div>
+        </aside>
+        <!-- Main content -->
+        <main class="col">
+            <h2>User information-page</h2>
+            <table class="table table-striped table-bordered">
+                <thead class="thead-light">
+                <tr>
+                    <th>ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Age</th>
+                    <th>Email</th>
+                    <th>Roles</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td th:text="${user.id}"></td>
+                    <td th:text="${user.firstName}"></td>
+                    <td th:text="${user.lastName}"></td>
+                    <td th:text="${user.age}"></td>
+                    <td th:text="${user.email}"></td>
+                    <td>
+                        <span th:each="r : ${user.roles}" class="badge badge-secondary mr-1" th:text="${r.name}"></span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
